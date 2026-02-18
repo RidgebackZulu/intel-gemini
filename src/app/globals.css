@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cyber-primary: #00ff41;
+  --color-cyber-secondary: #00f3ff;
+  --color-cyber-alert: #ff003c;
+  --color-cyber-warning: #fcee0a;
+  --color-cyber-panel: #0d0d0d;
+
+  --color-background: #050505;
+  --color-foreground: #e0e0e0;
+}
+
+@layer utilities {
+  .cyber-border {
+    border: 1px solid var(--color-cyber-primary);
+    box-shadow: 0 0 5px var(--color-cyber-primary);
+  }
+
+  .cyber-panel {
+    background-color: var(--color-cyber-panel);
+    border: 1px solid #333;
+  }
+
+  .text-neon-green {
+    color: var(--color-cyber-primary);
+    text-shadow: 0 0 5px var(--color-cyber-primary);
+  }
+
+  .text-neon-red {
+    color: var(--color-cyber-alert);
+    text-shadow: 0 0 5px var(--color-cyber-alert);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
+  }
+}
+
+:root {
+  --scanline-color: rgba(0, 255, 65, 0.04);
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: 'Courier New', monospace;
+  overflow: hidden;
+  /* App-like feel */
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border: 1px solid var(--color-cyber-primary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-cyber-primary);
+}
+
+/* Animations */
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes flicker {
+  0% {
+    opacity: 0.1;
+  }
+
+  5% {
+    opacity: 0.2;
+  }
+
+  10% {
+    opacity: 0.1;
+  }
+
+  15% {
+    opacity: 0.3;
+  }
+
+  20% {
+    opacity: 0.1;
+  }
+
+  100% {
+    opacity: 0.1;
+  }
+}
+
+.scanlines::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(to bottom,
+      rgba(18, 16, 16, 0) 50%,
+      rgba(0, 0, 0, 0.25) 50%);
+  background-size: 100% 4px;
+  z-index: 50;
+  pointer-events: none;
+}
+
+.scanlines::after {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: rgba(18, 16, 16, 0.1);
+  opacity: 0;
+  z-index: 50;
+  pointer-events: none;
+  animation: flicker 0.15s infinite;
+}
+
+.crt-overlay {
+  background: radial-gradient(circle, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.4) 100%);
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 49;
+}
